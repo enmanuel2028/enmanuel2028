@@ -31,6 +31,8 @@
 
 ## Sobre mí
 
+<img align="right" width="270" alt="Retrato de Santos Enmanuel hecho con caracteres estilo Matrix" src="./assets/matrix-portrait.svg">
+
 > **No construyo únicamente interfaces.** Diseño sistemas, entreno modelos, conecto datos
 > y convierto ideas complejas en productos tecnológicos que pueden utilizarse en el mundo real.
 
