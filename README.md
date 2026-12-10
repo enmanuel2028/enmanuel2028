@@ -58,6 +58,20 @@ const santos = {
 
 <table>
   <tr>
+    <td colspan="2" valign="top">
+
+### 🛢️ Simulador de control de pozos · *en curso*
+**Aplicación de escritorio para entrenar operadores** en el control de un pozo petrolero ante
+un influjo (*kick*): consola del perforador, BOP, panel de choke, fallas programadas por el
+instructor y hoja de matar. Modos instructor y alumno, interfaz en inglés pensada para personal
+de campo (letra grande y alto contraste), ejecutable portable para Windows y versión que se
+prueba desde el navegador sin instalar nada.
+
+`Python` `PySide6` `Simulación física` `PyInstaller` `Docker + noVNC` `+2.000 pruebas automáticas`
+
+  </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
 
 ### 🛣️ VialAI
@@ -259,6 +273,7 @@ architecture and build a solution that can be maintained, evaluated and improved
 
 | Project | What it is |
 | :-- | :-- |
+| **Well control simulator** *(in progress)* | Desktop app to train operators in well control during a kick: driller's console, BOP, choke panel, instructor-scheduled malfunctions and kill sheet. Instructor and student modes, portable Windows build and a browser version that needs no install. Python · PySide6 · 2,000+ automated tests. |
 | **VialAI** | Multi-tenant SaaS that detects and manages road damage with computer vision, from field capture to work order. |
 | **Technology & regulatory watch** | Document pipeline turning scattered PDFs and spreadsheets into an analytical read model with trend dashboards. |
 | **Hydraulic simulator** | Client–server architecture: executable frontend, deployed backend service with an API and remote persistence. |
