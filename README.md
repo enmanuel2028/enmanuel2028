@@ -224,9 +224,9 @@ desarrollado en equipo.
 <br><br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=enmanuel2028&bg_color=0B1120&color=F8FAFC&title_color=38BDF8&line=38BDF8&point=8B5CF6&area=true&area_color=1E3A5F&hide_border=true&custom_title=Actividad%20de%20contribuciones">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=enmanuel2028&bg_color=FFFFFF&color=0F172A&title_color=0284C7&line=0284C7&point=7C3AED&area=true&area_color=BAE6FD&hide_border=true&custom_title=Actividad%20de%20contribuciones">
-  <img width="95%" alt="Gráfico de actividad" src="https://github-readme-activity-graph.vercel.app/graph?username=enmanuel2028&bg_color=0B1120&color=F8FAFC&title_color=38BDF8&line=38BDF8&point=8B5CF6&area=true&area_color=1E3A5F&hide_border=true&custom_title=Actividad%20de%20contribuciones">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/enmanuel2028/enmanuel2028/main/assets/activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/enmanuel2028/enmanuel2028/main/assets/activity-light.svg">
+  <img width="95%" alt="Contribuciones por semana en los últimos 12 meses" src="./assets/activity-dark.svg">
 </picture>
 
 <br><br>

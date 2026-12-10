@@ -53,7 +53,10 @@ const QUERY = `
         totalCommitContributions
         totalPullRequestContributions
         totalRepositoriesWithContributedCommits
-        contributionCalendar { totalContributions }
+        contributionCalendar {
+          totalContributions
+          weeks { contributionDays { date contributionCount } }
+        }
       }
     }
   }
@@ -237,9 +240,111 @@ ${barMarkup}${
 `;
 }
 
+/**
+ * Gráfico de actividad: contribuciones por semana de los últimos 12 meses.
+ *
+ * Sustituye a github-readme-activity-graph.vercel.app, que empezó a devolver 402
+ * y dejaba una imagen rota en el perfil. Una sola serie en el tiempo: columnas de
+ * un solo tono, eje recesivo, y solo dos rótulos de dato (la mejor semana y el
+ * total), nunca un número en cada barra.
+ */
+const weeks = contrib.contributionCalendar.weeks.map((week) => ({
+  start: week.contributionDays[0].date,
+  count: week.contributionDays.reduce((sum, day) => sum + day.contributionCount, 0),
+}));
+const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+/** Escala "bonita": el techo del eje es 1, 2, 2.5 o 5 por potencia de 10. */
+function niceCeil(value) {
+  if (value <= 4) return 4;
+  const power = 10 ** Math.floor(Math.log10(value));
+  for (const step of [1, 2, 2.5, 5, 10]) {
+    if (step * power >= value) return step * power;
+  }
+  return 10 * power;
+}
+
+function activityCard(theme) {
+  const t = THEMES[theme];
+  const GW = 900;
+  const GH = 300;
+  const left = PAD + 30;
+  const right = GW - PAD;
+  const top = 104;
+  const bottom = GH - 46;
+  const plotH = bottom - top;
+  const maxCount = Math.max(0, ...weeks.map((w) => w.count));
+  const ceil = niceCeil(maxCount);
+  const slot = (right - left) / weeks.length;
+  const gap = 2;
+  const barW = Math.max(2, slot - gap);
+  const best = weeks.reduce((a, b) => (b.count > a.count ? b : a), weeks[0]);
+
+  const grid = [0, 0.5, 1]
+    .map((f) => {
+      const y = bottom - plotH * f;
+      return `
+    <line x1="${left}" y1="${y.toFixed(1)}" x2="${right}" y2="${y.toFixed(1)}" stroke="${t.border}" stroke-width="1" />
+    <text x="${left - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="${MONO}" font-size="11" fill="${t.faint}">${nf.format(ceil * f)}</text>`;
+    })
+    .join("");
+
+  let lastMonth = -1;
+  const parts = weeks.map((week, index) => {
+    const x = left + slot * index + gap / 2;
+    const h = ceil ? (plotH * week.count) / ceil : 0;
+    const label = `Semana del ${week.start}: ${week.count} contribuciones`;
+    let out = week.count > 0
+      ? `
+    <path d="${columnPath(x, bottom, barW, h)}" fill="${t.accent}"><title>${label}</title></path>`
+      : "";
+    const month = Number(week.start.slice(5, 7)) - 1;
+    if (month !== lastMonth && index > 0 && x < right - 24) {
+      out += `
+    <text x="${x.toFixed(1)}" y="${bottom + 20}" font-family="${SANS}" font-size="11.5" fill="${t.muted}">${MONTHS[month]}</text>`;
+    }
+    lastMonth = month;
+    if (week === best && best.count > 0) {
+      const cx = x + barW / 2;
+      const anchor = cx > right - 60 ? "end" : cx < left + 60 ? "start" : "middle";
+      out += `
+    <text x="${cx.toFixed(1)}" y="${(bottom - h - 8).toFixed(1)}" text-anchor="${anchor}" font-family="${SANS}" font-size="12" font-weight="600" fill="${t.ink}">${nf.format(best.count)} · mejor semana</text>`;
+    }
+    return out;
+  });
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${GW} ${GH}" width="${GW}" height="${GH}" role="img" aria-label="Contribuciones por semana de ${USER} en los últimos 12 meses">
+  <title>Contribuciones por semana · últimos 12 meses</title>
+  <rect width="${GW}" height="${GH}" rx="14" fill="${t.surface}" />
+  <rect x="0.5" y="0.5" width="${GW - 1}" height="${GH - 1}" rx="14" fill="none" stroke="${t.border}" />
+  <text x="${PAD}" y="52" font-family="${SANS}" font-size="19" font-weight="600" fill="${t.ink}">Contribuciones por semana</text>
+  <text x="${PAD}" y="76" font-family="${SANS}" font-size="12.5" fill="${t.muted}">Últimos 12 meses · ${nf.format(contrib.contributionCalendar.totalContributions)} en total</text>
+  <text x="${GW - PAD}" y="52" text-anchor="end" font-family="${MONO}" font-size="11.5" fill="${t.faint}">Actualizado el ${updated}</text>
+${grid}${parts.join("")}
+</svg>
+`;
+}
+
+/** Columna anclada a la base, con el extremo de dato (arriba) redondeado a 4px. */
+function columnPath(x, base, width, height) {
+  if (height <= 0) return "";
+  const r = Math.min(4, width / 2, height);
+  const y = base - height;
+  return [
+    `M${x.toFixed(1)} ${base}`,
+    `V${(y + r).toFixed(1)}`,
+    `a${r} ${r} 0 0 1 ${r} ${-r}`,
+    `H${(x + width - r).toFixed(1)}`,
+    `a${r} ${r} 0 0 1 ${r} ${r}`,
+    `V${base}`,
+    "Z",
+  ].join(" ");
+}
+
 const { writeFile } = await import("node:fs/promises");
 for (const theme of ["dark", "light"]) {
   await writeFile(new URL(`../assets/stats-${theme}.svg`, import.meta.url), card(theme), "utf8");
+  await writeFile(new URL(`../assets/activity-${theme}.svg`, import.meta.url), activityCard(theme), "utf8");
 }
 
 console.log(
