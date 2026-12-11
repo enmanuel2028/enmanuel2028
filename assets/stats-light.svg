@@ -4,7 +4,7 @@
   <rect x="0.5" y="0.5" width="899" height="415" rx="14" fill="none" stroke="#e2e8f0" />
 
   <text x="34" y="60" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#0f172a">Actividad en GitHub</text>
-  <text x="866" y="60" text-anchor="end" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" fill="#94a3b8">Actualizado el 10 de diciembre de 2026</text>
+  <text x="866" y="60" text-anchor="end" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" fill="#94a3b8">Actualizado el 11 de diciembre de 2026</text>
   <rect x="34" y="76" width="46" height="2.5" rx="1.25" fill="#0284c7" />
 
     <text x="34.0" y="132" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="34" font-weight="600" fill="#0f172a">15</text>
@@ -21,27 +21,27 @@
 
     <text x="164" y="236" text-anchor="end" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#475569">TypeScript</text>
     <rect x="178" y="226" width="630" height="11" rx="4" fill="#e2e8f0" opacity="0.55" />
-    <path d="M178 226 H661.8059593649418 a4 4 0 0 1 4 4 V233 a4 4 0 0 1 -4 4 H178 Z" fill="#0284c7" opacity="1.000" />
-    <text x="675.8" y="236" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" fill="#94a3b8">77,4 %</text>
+    <path d="M178 226 H657.0877477848892 a4 4 0 0 1 4 4 V233 a4 4 0 0 1 -4 4 H178 Z" fill="#0284c7" opacity="1.000" />
+    <text x="671.1" y="236" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" fill="#94a3b8">76,7 %</text>
     <text x="164" y="261" text-anchor="end" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#475569">CSS</text>
     <rect x="178" y="251" width="630" height="11" rx="4" fill="#e2e8f0" opacity="0.55" />
-    <path d="M178 251 H242.3319271923217 a4 4 0 0 1 4 4 V258 a4 4 0 0 1 -4 4 H178 Z" fill="#0284c7" opacity="0.885" />
-    <text x="256.3" y="261" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" fill="#94a3b8">10,8 %</text>
+    <path d="M178 251 H241.67099945255845 a4 4 0 0 1 4 4 V258 a4 4 0 0 1 -4 4 H178 Z" fill="#0284c7" opacity="0.885" />
+    <text x="255.7" y="261" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" fill="#94a3b8">10,7 %</text>
     <text x="164" y="286" text-anchor="end" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#475569">HTML</text>
     <rect x="178" y="276" width="630" height="11" rx="4" fill="#e2e8f0" opacity="0.55" />
-    <path d="M178 276 H210.73623723489834 a4 4 0 0 1 4 4 V283 a4 4 0 0 1 -4 4 H178 Z" fill="#0284c7" opacity="0.770" />
-    <text x="224.7" y="286" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" fill="#94a3b8">5,8 %</text>
+    <path d="M178 276 H210.38091287569023 a4 4 0 0 1 4 4 V283 a4 4 0 0 1 -4 4 H178 Z" fill="#0284c7" opacity="0.770" />
+    <text x="224.4" y="286" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" fill="#94a3b8">5,8 %</text>
     <text x="164" y="311" text-anchor="end" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#475569">Java</text>
     <rect x="178" y="301" width="630" height="11" rx="4" fill="#e2e8f0" opacity="0.55" />
-    <path d="M178 301 H204.35798160614004 a4 4 0 0 1 4 4 V308 a4 4 0 0 1 -4 4 H178 Z" fill="#0284c7" opacity="0.655" />
-    <text x="218.4" y="311" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" fill="#94a3b8">4,8 %</text>
+    <path d="M178 301 H204.064349727293 a4 4 0 0 1 4 4 V308 a4 4 0 0 1 -4 4 H178 Z" fill="#0284c7" opacity="0.655" />
+    <text x="218.1" y="311" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" fill="#94a3b8">4,8 %</text>
     <text x="164" y="336" text-anchor="end" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#475569">JavaScript</text>
     <rect x="178" y="326" width="630" height="11" rx="4" fill="#e2e8f0" opacity="0.55" />
-    <path d="M178 326 H181.0547695478482 a3.054769547848178 3.054769547848178 0 0 1 3.054769547848178 3.054769547848178 V333.9452304521518 a3.054769547848178 3.054769547848178 0 0 1 -3.054769547848178 3.054769547848178 H178 Z" fill="#0284c7" opacity="0.540" />
-    <text x="194.1" y="336" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" fill="#94a3b8">1,0 %</text>
-    <text x="164" y="361" text-anchor="end" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#475569">Dockerfile</text>
+    <path d="M178 326 H182.46785639459046 a4 4 0 0 1 4 4 V333 a4 4 0 0 1 -4 4 H178 Z" fill="#0284c7" opacity="0.540" />
+    <text x="196.5" y="336" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" fill="#94a3b8">1,3 %</text>
+    <text x="164" y="361" text-anchor="end" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#475569">Python</text>
     <rect x="178" y="351" width="630" height="11" rx="4" fill="#e2e8f0" opacity="0.55" />
-    <path d="M178 351 H179.5 a1.5 1.5 0 0 1 1.5 1.5 V360.5 a1.5 1.5 0 0 1 -1.5 1.5 H178 Z" fill="#0284c7" opacity="0.425" />
-    <text x="191.0" y="361" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" fill="#94a3b8">0,1 %</text>
+    <path d="M178 351 H179.83807303951716 a1.83807303951717 1.83807303951717 0 0 1 1.83807303951717 1.83807303951717 V360.16192696048284 a1.83807303951717 1.83807303951717 0 0 1 -1.83807303951717 1.83807303951717 H178 Z" fill="#0284c7" opacity="0.425" />
+    <text x="191.7" y="361" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" fill="#94a3b8">0,6 %</text>
   <text x="34" y="396" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#94a3b8">No cuenta un repositorio con dependencias versionadas dentro.</text>
 </svg>
